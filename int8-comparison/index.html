@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krea 2 Turbo — fp8 vs int8 (RTX 3090)</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+ :root{color-scheme:dark}*{box-sizing:border-box;margin:0}
+ body{background:#0e1116;color:#d7dde5;font-family:Inter,system-ui,sans-serif;
+   line-height:1.55;max-width:1040px;margin:0 auto;padding:46px 26px}
+ .eyebrow{font-family:ui-monospace,Menlo,monospace;color:#36d399;font-size:12px;
+   letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+ h1{font-size:28px;font-weight:650;letter-spacing:-.02em}
+ .meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;color:#7d8794;font-size:13px}
+ .meta b{color:#d7dde5;font-family:ui-monospace,Menlo,monospace;font-weight:500}
+ .ctrl{background:#161b22;border:1px solid #222b36;border-left:3px solid #f7b955;
+   border-radius:8px;padding:12px 15px;margin-top:14px;font-size:13.5px;color:#c9d2dc}
+ .hero{background:linear-gradient(135deg,#10261c,#161b22);border:1px solid #234;
+   border-radius:16px;padding:26px;margin:26px 0;text-align:center}
+ .hero .big{font-size:54px;font-weight:720;color:#36d399;letter-spacing:-.03em;line-height:1}
+ .hero .sub{color:#9aa4b2;font-size:15px;margin-top:6px}
+ .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+ .stat{background:#161b22;border:1px solid #222b36;border-radius:12px;padding:16px}
+ .stat .v{font-size:24px;font-weight:680}.stat .k{color:#7d8794;font-size:12px;
+   font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;margin-top:5px}
+ h2{font-size:12px;font-family:ui-monospace,Menlo,monospace;color:#7d8794;
+   text-transform:uppercase;letter-spacing:.14em;margin:38px 0 12px;
+   padding-bottom:8px;border-bottom:1px solid #222b36}
+ .note{color:#7d8794;font-size:13px;margin:-4px 0 14px}
+ .chart{background:#161b22;border:1px solid #222b36;border-radius:12px;padding:10px;margin-bottom:16px}
+ .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ .imgrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+ .imgcard{background:#161b22;border:1px solid #222b36;border-radius:12px;overflow:hidden}
+ .imgcard .top{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font-size:13px}
+ .imgcard img{width:100%;display:block;aspect-ratio:1;object-fit:cover;background:#0e1116}
+ .pill{font-family:ui-monospace,Menlo,monospace;font-size:12px;padding:2px 8px;border-radius:20px}
+ footer{margin-top:46px;color:#7d8794;font-size:12px;font-family:ui-monospace,Menlo,monospace;
+   border-top:1px solid #222b36;padding-top:14px}
+ @media(max-width:720px){.grid2,.stats,.imgrow{grid-template-columns:1fr}}
+</style></head><body>
+ <div class="eyebrow">Controlled comparison · precision only</div>
+ <h1>Krea 2 Turbo — fp8 vs int8 on a single NVIDIA GeForce RTX 3090</h1>
+ <div class="meta"><span>Resolution <b>1024²</b></span><span>Seed <b>42</b></span>
+   <span>Runs/model <b>9 clean</b></span><span>Date <b>2026-06-24</b></span></div>
+ <div class="ctrl"><b>Controlled variable:</b> only the diffusion-model precision changes
+   (fp8_scaled → int8 ConvRot). Same model, same <b>er_sde</b> sampler, same 8 steps, seed,
+   prompt, and resolution — so the difference is attributable to precision alone.</div>
+
+ <div class="hero">
+   <div class="big">1.92× faster</div>
+   <div class="sub">int8 generates the same image in 48% less time than fp8 on this RTX 3090</div>
+   <div class="stats">
+     <div class="stat"><div class="v" style="color:#36d399">+97%</div><div class="k">throughput (it/s)</div></div>
+     <div class="stat"><div class="v" style="color:#36d399">7.1 s</div><div class="k">saved / image</div></div>
+     <div class="stat"><div class="v">+0.3 GB</div><div class="k">VRAM vs fp8</div></div>
+   </div>
+ </div>
+
+ <div class="grid2">
+   <div><h2>Throughput — it/s (higher = faster)</h2><div class="chart" id="c_its"></div></div>
+   <div><h2>Seconds per image (lower = faster)</h2><div class="chart" id="c_time"></div></div>
+ </div>
+ <div class="grid2">
+   <div><h2>Mean peak VRAM</h2><div class="chart" id="c_vram"></div></div>
+   <div><h2>Avg power draw</h2><div class="chart" id="c_power"></div></div>
+ </div>
+
+ <h2>Per-run consistency (clean runs)</h2>
+ <div class="note">Flat, separated lines = stable measurement; the gap between them is the speedup.</div>
+ <div class="chart" id="c_consist"></div>
+
+ <h2>Same prompt · same seed (42) · fp8 vs int8</h2>
+ <div class="note">Identical seed both sides — visual quality is comparable; the difference is speed, not output.</div>
+ <div class="imgrow">
+   <div class="imgcard"><div class="top"><span class="pill" style="background:#3a2f12;color:#f7b955">fp8_scaled</span>
+     <span class="mono" style="color:#7d8794">14.82 s · 0.65 it/s</span></div>
+     <img loading="lazy" src="images/Krea_2_Turbo_(fp8)_00.png"></div>
+   <div class="imgcard"><div class="top"><span class="pill" style="background:#10261c;color:#36d399">int8 ConvRot</span>
+     <span class="mono" style="color:#7d8794">7.70 s · 1.27 it/s</span></div>
+     <img loading="lazy" src="images/Krea_2_Turbo_(int8)_00.png"></div>
+ </div>
+
+ <footer>Aggregates from 9 clean runs/model (cache-hit run 0 excluded). int8 weights:
+   community ConvRot quant (lilcheaty/Krea2-INT8-ConvRot) via ComfyUI-INT8-Fast.
+   int8 runs on Ampere INT8 tensor cores; fp8 has no tensor-core acceleration on the 3090.</footer>
+
+<script>
+const FP8="#f7b955", INT8="#36d399", ERR="#ff5c5c", GRID="#222b36";
+const FONT={family:"ui-monospace, Menlo, monospace", color:"#d7dde5", size:12};
+const CFG={displayModeBar:false, responsive:true};
+const A={"name": "Krea 2 Turbo (fp8)", "n": 9, "its": 0.645, "its_sd": 0.0022, "time": 14.823, "time_sd": 0.0504, "vram": 18.84, "vram_sd": 0.287, "power": 379, "series": [14.724, 14.761, 14.814, 14.828, 14.841, 14.834, 14.839, 14.86, 14.907], "shot": {"total_time": 0.006, "sampling_time": null, "it_s": null, "prompt_id": "0d6043b2-4bd7-4fbd-872b-1a95233d4595", "vram_peak_mb": 17923.0, "vram_mean_mb": 17923.0, "util_mean": 100.0, "temp_peak": 52.0, "power_mean": 279.33, "run": 0, "seed": 42, "comparison_shot": true, "image": "Krea_2_Turbo_(fp8)_00.png"}}, B={"name": "Krea 2 Turbo (int8)", "n": 9, "its": 1.271, "its_sd": 0.0006, "time": 7.704, "time_sd": 0.1249, "vram": 19.18, "vram_sd": 0.069, "power": 374, "series": [7.583, 7.853, 7.586, 7.85, 7.605, 7.836, 7.6, 7.835, 7.589], "shot": {"total_time": 0.003, "sampling_time": null, "it_s": null, "prompt_id": "d32f3105-cb18-4da4-a2cd-d46c35681a4a", "vram_peak_mb": 18843.0, "vram_mean_mb": 18843.0, "util_mean": 100.0, "temp_peak": 61.0, "power_mean": 308.41, "run": 0, "seed": 42, "comparison_shot": true, "image": "Krea_2_Turbo_(int8)_00.png"}};            // A=fp8, B=int8
+function lay(extra){return Object.assign({paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",
+  font:FONT,margin:{l:64,r:30,t:10,b:34}},extra);}
+function pair(div, va, vb, sda, sdb, unit, fmt){
+  const pad=Math.max(va,vb)*1.26;
+  Plotly.newPlot(div,[{type:"bar",orientation:"h",y:["fp8","int8"],x:[va,vb],
+    marker:{color:[FP8,INT8]},text:[fmt(va)+" "+unit,fmt(vb)+" "+unit],textposition:"outside",
+    textfont:{family:FONT.family,color:"#d7dde5",size:12},cliponaxis:false,constraintext:"none",
+    error_x:{type:"data",array:[sda,sdb],visible:true,color:ERR,thickness:1.5,width:6},
+    hovertemplate:"%{y}: %{x} "+unit+"<extra></extra>"}],
+    lay({height:150,xaxis:{gridcolor:GRID,zeroline:false,range:[0,pad]},
+      yaxis:{gridcolor:GRID,zeroline:false,automargin:true}}),CFG);
+}
+const f0=v=>(Math.round(v*100)/100), f1=v=>(Math.round(v*10)/10), f00=v=>Math.round(v);
+pair("c_its",  A.its, B.its, A.its_sd, B.its_sd, "it/s", f0);
+pair("c_time", A.time,B.time,A.time_sd,B.time_sd,"s",   f0);
+pair("c_vram", A.vram,B.vram,A.vram_sd,B.vram_sd,"GB",  f1);
+pair("c_power",A.power,B.power,0,0,"W", f00);
+
+Plotly.newPlot("c_consist",[
+  {type:"scatter",mode:"lines+markers",name:"fp8",x:A.series.map((_,i)=>i+1),y:A.series,
+    line:{color:FP8,width:2},marker:{size:6,color:FP8}},
+  {type:"scatter",mode:"lines+markers",name:"int8",x:B.series.map((_,i)=>i+1),y:B.series,
+    line:{color:INT8,width:2},marker:{size:6,color:INT8}}
+ ], lay({height:300,margin:{l:54,r:24,t:30,b:40},
+   legend:{orientation:"h",y:1.16,font:FONT},
+   xaxis:{gridcolor:GRID,zeroline:false,title:"run #",dtick:1},
+   yaxis:{gridcolor:GRID,zeroline:false,title:"seconds",rangemode:"tozero",nticks:6,automargin:true}}),CFG);
+</script>
+</body></html>
