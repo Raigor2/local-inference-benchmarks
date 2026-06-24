@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbo image models — RTX 3090 benchmark</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+ :root{color-scheme:dark}
+ *{box-sizing:border-box;margin:0}
+ body{background:#0e1116;color:#d7dde5;font-family:Inter,system-ui,sans-serif;
+   line-height:1.55;padding:44px 28px;max-width:1080px;margin:0 auto}
+ .eyebrow{font-family:ui-monospace,Menlo,monospace;color:#36d399;font-size:12px;
+   letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+ h1{font-size:29px;font-weight:650;letter-spacing:-.02em}
+ .meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;color:#7d8794;font-size:13px}
+ .meta b{color:#d7dde5;font-family:ui-monospace,Menlo,monospace;font-weight:500}
+ .prompt{background:#161b22;border:1px solid #222b36;border-left:3px solid #36d399;
+   border-radius:8px;padding:13px 15px;margin-top:16px;font-size:13.5px}
+ .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 8px}
+ .card{background:#161b22;border:1px solid #222b36;border-radius:12px;padding:16px 18px}
+ .card .k{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#7d8794;
+   text-transform:uppercase;letter-spacing:.1em}
+ .card .v{font-size:23px;font-weight:650;margin-top:7px}
+ .card .s{font-size:12.5px;color:#7d8794;margin-top:3px}
+ h2{font-size:12px;font-family:ui-monospace,Menlo,monospace;color:#7d8794;
+   text-transform:uppercase;letter-spacing:.14em;margin:40px 0 8px;
+   padding-bottom:8px;border-bottom:1px solid #222b36}
+ .note{color:#7d8794;font-size:13px;margin:6px 0 14px}
+ .chart{background:#161b22;border:1px solid #222b36;border-radius:12px;padding:10px;margin-bottom:18px}
+ .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ @media(max-width:740px){.grid2,.cards{grid-template-columns:1fr}}
+ footer{margin-top:48px;color:#7d8794;font-size:12px;
+   font-family:ui-monospace,Menlo,monospace;border-top:1px solid #222b36;padding-top:14px}
+ .warn{color:#f7b955}
+</style></head><body>
+ <div class="eyebrow">Local inference benchmark · single GPU</div>
+ <h1>Turbo image models on an RTX 3090</h1>
+ <div class="meta">
+   <span>GPU <b>NVIDIA GeForce RTX 3090</b></span>
+   <span>Resolution <b>1024²</b></span>
+   <span>Seed <b>42</b></span>
+   <span>Runs/model <b>9 (clean)</b></span>
+   <span>Date <b>2026-06-23</b></span></div>
+ <div class="prompt"><b style="color:#7d8794;font-family:ui-monospace;font-size:11px">PROMPT</b><br>A weathered fisherman repairing a fishing net on a harbor dock at golden hour, holding the net in both hands, a wooden sign reading "HARBOR 7" on the wall behind him, photorealistic, cinematic lighting</div>
+
+ <div class="cards">
+   <div class="card"><div class="k">Fastest per image</div>
+     <div class="v" style="color:#5b9dff">Boogu Turbo</div>
+     <div class="s">5.544 s/img · 10.82 img/min</div></div>
+   <div class="card"><div class="k">Fastest per step</div>
+     <div class="v" style="color:#36d399">Z-Image Turbo</div>
+     <div class="s">1.309 it/s raw throughput</div></div>
+   <div class="card"><div class="k">Most VRAM-efficient</div>
+     <div class="v" style="color:#f7b955">Krea 2 Turbo</div>
+     <div class="s">18.75 GB mean peak of 24 GB</div></div>
+ </div>
+
+ <h2>Real-world speed — seconds per image</h2>
+ <div class="note">What you actually wait for one 1024² image. Lower is better.
+   Boogu's 4-step count beats Z-Image's 8 despite being the larger model.</div>
+ <div class="chart" id="c_time"></div>
+
+ <div class="grid2">
+  <div><h2>Raw throughput — it/s</h2>
+   <div class="note">Per-step engine speed (step count removed). Higher is better.</div>
+   <div class="chart" id="c_its"></div></div>
+  <div><h2>Images per minute</h2>
+   <div class="note">Derived sustained output rate.</div>
+   <div class="chart" id="c_ipm"></div></div>
+ </div>
+
+ <h2>Mean peak VRAM — headroom under the 24 GB ceiling</h2>
+ <div class="note">Average of each run's peak VRAM (red whiskers = run-to-run spread);
+   the dashed line is your 24 GB limit. Krea's fp8 + 4B-encoder footprint is leanest;
+   Z-Image's bf16 + full encoder runs closest to the ceiling despite being the smallest
+   model.</div>
+ <div class="chart" id="c_vram"></div>
+
+ <div class="grid2">
+  <div><h2>Per-run consistency</h2>
+   <div class="note">Total time across clean runs — flat lines mean no throttling/spill.</div>
+   <div class="chart" id="c_consist"></div></div>
+  <div><h2>Avg power draw</h2>
+   <div class="note">Sustained board power during generation.</div>
+   <div class="chart" id="c_power"></div></div>
+ </div>
+
+ <footer>Aggregates recomputed from 9 clean runs/model (ComfyUI cache-hit runs
+   excluded). Throughput measured over the sampling window via the ComfyUI websocket.
+   <span class="warn">Note:</span> warmup/comparison seed collision caused run 0 cache
+   hits — fixed in the updated driver.</footer>
+
+<script>
+const names = ["Z-Image Turbo", "Boogu Turbo", "Krea 2 Turbo"], colors = ["#36d399", "#5b9dff", "#f7b955"];
+const itps = [1.309, 1.101, 0.65], itps_sd = [0.0053, 0.0037, 0.0025], times = [7.619, 5.544, 14.745], times_sd = [0.1167, 0.1374, 0.0817], ipm = [7.88, 10.82, 4.07];
+const vpeak = [21.7, 20.58, 18.75], vpeak_sd = [0.004, 0.22, 0.327], vmean = [19.66, 18.86, 18.35], power = [372, 367, 379];
+const series = [[7.482, 7.698, 7.511, 7.739, 7.508, 7.759, 7.531, 7.785, 7.554], [5.405, 5.654, 5.405, 5.736, 5.427, 5.685, 5.433, 5.708, 5.446], [14.61, 14.66, 14.724, 14.727, 14.768, 14.761, 14.761, 14.924, 14.772]];
+
+const FONT = {family:"ui-monospace, Menlo, monospace", color:"#d7dde5", size:12};
+const GRID = "#222b36", ERR = "#ff5c5c", CEIL = "#f7b955";
+const CFG = {displayModeBar:false, responsive:true};
+
+function layout(extra){
+  return Object.assign({paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)",
+    font:FONT, margin:{l:120,r:46,t:18,b:42}}, extra);
+}
+
+// horizontal bar: real values, optional red error bars, optional vertical ceiling line
+function hbar(div, vals, unit, title, errs, ceil){
+  const pad = Math.max(...vals, ceil||0) * 1.24;
+  const trace = {type:"bar", orientation:"h", x:vals, y:names, marker:{color:colors},
+    text:vals.map(v=>"  "+v+" "+unit), textposition:"outside", cliponaxis:false,
+    constraintext:"none", textfont:{family:FONT.family, color:"#d7dde5", size:12},
+    hovertemplate:"%{y}: %{x} "+unit+"<extra></extra>"};
+  if (errs){ trace.error_x = {type:"data", array:errs, visible:true,
+    color:ERR, thickness:1.6, width:6}; }
+  const lay = layout({height:210,
+    xaxis:{gridcolor:GRID, zeroline:false, title:title, range:[0,pad]},
+    yaxis:{gridcolor:GRID, zeroline:false, automargin:true}});
+  if (ceil){
+    lay.shapes = [{type:"line", yref:"paper", y0:0, y1:1, x0:ceil, x1:ceil,
+      line:{color:CEIL, width:1.5, dash:"dash"}}];
+    lay.annotations = [{yref:"paper", y:1, x:ceil, xanchor:"right", yshift:8,
+      text:ceil+" GB ceiling", showarrow:false,
+      font:{color:CEIL, size:11, family:FONT.family}}];
+  }
+  Plotly.newPlot(div, [trace], lay, CFG);
+}
+
+hbar("c_time", times, "s", "seconds per image (lower = better)", times_sd);
+hbar("c_its",  itps,  "it/s", "iterations / second", itps_sd);
+hbar("c_ipm",  ipm,   "/min", "images per minute");
+hbar("c_power",power, "W", "watts");
+hbar("c_vram", vpeak, "GB", "mean peak VRAM (of 24 GB)", vpeak_sd, 24);
+
+// per-run consistency lines
+Plotly.newPlot("c_consist",
+  names.map((n,i)=>({type:"scatter", mode:"lines+markers", name:n,
+    x:series[i].map((_,k)=>k+1), y:series[i],
+    line:{color:colors[i], width:2}, marker:{size:6, color:colors[i]}})),
+  layout({height:280, margin:{l:54,r:24,t:34,b:42},
+   legend:{orientation:"h", y:1.18, font:FONT},
+   xaxis:{gridcolor:GRID, zeroline:false, title:"run #", dtick:1},
+   yaxis:{gridcolor:GRID, zeroline:false, title:"seconds", rangemode:"tozero",
+     nticks:6, automargin:true}}), CFG);
+</script>
+</body></html>

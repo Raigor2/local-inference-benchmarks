@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image comparison — NVIDIA GeForce RTX 3090</title><style>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark}
+body{background:#0e1116;color:#d7dde5;font-family:Inter, system-ui, -apple-system, sans-serif;line-height:1.55;
+  max-width:1080px;margin:0 auto;padding:48px 28px}
+a{color:inherit;text-decoration:none}
+.eyebrow{font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;color:#36d399;font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;margin-bottom:10px}
+h1{font-size:30px;font-weight:650;letter-spacing:-.02em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;color:#7d8794;font-size:13px}
+.meta b{color:#d7dde5;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;font-weight:500}
+.prompt{background:#161b22;border:1px solid #222b36;border-left:3px solid #36d399;
+  border-radius:8px;padding:13px 15px;margin-top:16px;font-size:13.5px}
+h2{font-size:12px;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;color:#7d8794;text-transform:uppercase;
+  letter-spacing:.14em;margin:42px 0 14px;padding-bottom:8px;border-bottom:1px solid #222b36}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#161b22;
+  border:1px solid #222b36;border-radius:10px;overflow:hidden}
+th{text-align:right;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;font-size:11px;color:#7d8794;font-weight:500;
+  text-transform:uppercase;letter-spacing:.08em;padding:13px 14px;background:#0e1116}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:13px 14px;border-top:1px solid #222b36;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace}
+td.name{font-family:Inter, system-ui, -apple-system, sans-serif;font-weight:600}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.card{background:#161b22;border:1px solid #222b36;border-radius:14px;padding:22px;
+  transition:border-color .15s,transform .15s;display:block}
+.card:hover{border-color:#36d399;transform:translateY(-2px)}
+.card .ico{font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;font-size:11px;color:#7d8794;text-transform:uppercase;
+  letter-spacing:.1em}
+.card .t{font-size:19px;font-weight:650;margin:8px 0 6px}
+.card .d{color:#7d8794;font-size:13.5px}
+.card .go{color:#36d399;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;font-size:13px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.cell{background:#161b22;border:1px solid #222b36;border-radius:10px;overflow:hidden}
+.imgwrap{aspect-ratio:1;background:#0e1116}
+.cell img{width:100%;height:100%;object-fit:cover;display:block}
+figcaption{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;font-size:12px}
+.mono{font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;color:#7d8794}
+.badge{font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;font-size:10px;color:#7d8794}
+.badge.hot{color:#36d399;font-weight:600}
+.comp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mh{font-size:16px;margin:28px 0 12px;font-weight:600}
+.mh .sub{color:#7d8794;font-weight:400;font-size:13px;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace}
+footer{margin-top:54px;color:#7d8794;font-size:12px;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;
+  border-top:1px solid #222b36;padding-top:16px}
+@media(max-width:740px){.cards,.comp{grid-template-columns:1fr}}
+</style></head><body>
+<div class="eyebrow"><a href="index.html">&larr; benchmark home</a></div>
+<h1>Image comparison report</h1>
+<div class="meta"><span>GPU <b>NVIDIA GeForce RTX 3090</b></span><span>Resolution <b>1024²</b></span>
+<span>Seed <b>42</b></span><span>Date <b>2026-06-23</b></span></div>
+<div class="prompt"><b style="color:#7d8794;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;font-size:11px">PROMPT</b><br>A weathered fisherman repairing a fishing net on a harbor dock at golden hour, holding the net in both hands, a wooden sign reading "HARBOR 7" on the wall behind him, photorealistic, cinematic lighting</div>
+<h2>Summary</h2>
+<table><thead><tr><th>Model</th><th>Steps</th><th>it/s</th><th>Time/img</th>
+<th>Img/min</th><th>VRAM</th></tr></thead><tbody><tr><td class="name">Z-Image Turbo</td><td>8</td><td>1.309</td><td>7.62 s</td><td>7.88</td><td>21.7 GB</td></tr><tr><td class="name">Boogu Turbo</td><td>4</td><td>1.101</td><td>5.54 s</td><td>10.82</td><td>20.58 GB</td></tr><tr><td class="name">Krea 2 Turbo</td><td>8</td><td>0.65</td><td>14.75 s</td><td>4.07</td><td>18.75 GB</td></tr></tbody></table>
+<h2>Same prompt · same seed · all three</h2>
+<div class="comp"><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Z-Image_Turbo_00.png"></div><figcaption><span style="font-weight:600;color:#36d399">Z-Image Turbo</span><span class="mono">1.309 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Boogu_Turbo_00.png"></div><figcaption><span style="font-weight:600;color:#5b9dff">Boogu Turbo</span><span class="mono">1.101 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Krea_2_Turbo_00.png"></div><figcaption><span style="font-weight:600;color:#f7b955">Krea 2 Turbo</span><span class="mono">0.65 it/s</span></figcaption></figure></div>
+<h2>Per-model variety</h2>
+<h3 class="mh">Z-Image Turbo <span class="sub">· 9 clean runs</span></h3><div class="grid"><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Z-Image_Turbo_00.png"></div><figcaption><span class="badge hot">comparison · fixed seed</span><span class="mono">None it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Z-Image_Turbo_01.png"></div><figcaption><span class="badge ">seed 1506921065</span><span class="mono">1.316 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Z-Image_Turbo_02.png"></div><figcaption><span class="badge ">seed 231758867</span><span class="mono">1.317 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Z-Image_Turbo_03.png"></div><figcaption><span class="badge ">seed 751244036</span><span class="mono">1.311 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Z-Image_Turbo_04.png"></div><figcaption><span class="badge ">seed 1951218767</span><span class="mono">1.311 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Z-Image_Turbo_05.png"></div><figcaption><span class="badge ">seed 1941913747</span><span class="mono">1.309 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Z-Image_Turbo_06.png"></div><figcaption><span class="badge ">seed 1488047937</span><span class="mono">1.307 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Z-Image_Turbo_07.png"></div><figcaption><span class="badge ">seed 262326536</span><span class="mono">1.305 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Z-Image_Turbo_08.png"></div><figcaption><span class="badge ">seed 218166025</span><span class="mono">1.302 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Z-Image_Turbo_09.png"></div><figcaption><span class="badge ">seed 1449619145</span><span class="mono">1.301 it/s</span></figcaption></figure></div><h3 class="mh">Boogu Turbo <span class="sub">· 9 clean runs</span></h3><div class="grid"><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Boogu_Turbo_00.png"></div><figcaption><span class="badge hot">comparison · fixed seed</span><span class="mono">None it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Boogu_Turbo_01.png"></div><figcaption><span class="badge ">seed 331538626</span><span class="mono">1.107 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Boogu_Turbo_02.png"></div><figcaption><span class="badge ">seed 347350174</span><span class="mono">1.104 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Boogu_Turbo_03.png"></div><figcaption><span class="badge ">seed 950039850</span><span class="mono">1.106 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Boogu_Turbo_04.png"></div><figcaption><span class="badge ">seed 1335215203</span><span class="mono">1.101 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Boogu_Turbo_05.png"></div><figcaption><span class="badge ">seed 335215124</span><span class="mono">1.098 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Boogu_Turbo_06.png"></div><figcaption><span class="badge ">seed 1370715137</span><span class="mono">1.1 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Boogu_Turbo_07.png"></div><figcaption><span class="badge ">seed 171023654</span><span class="mono">1.097 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Boogu_Turbo_08.png"></div><figcaption><span class="badge ">seed 1548988258</span><span class="mono">1.098 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Boogu_Turbo_09.png"></div><figcaption><span class="badge ">seed 1503729189</span><span class="mono">1.097 it/s</span></figcaption></figure></div><h3 class="mh">Krea 2 Turbo <span class="sub">· 9 clean runs</span></h3><div class="grid"><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Krea_2_Turbo_00.png"></div><figcaption><span class="badge hot">comparison · fixed seed</span><span class="mono">None it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Krea_2_Turbo_01.png"></div><figcaption><span class="badge ">seed 2092101270</span><span class="mono">0.655 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Krea_2_Turbo_02.png"></div><figcaption><span class="badge ">seed 441109282</span><span class="mono">0.652 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Krea_2_Turbo_03.png"></div><figcaption><span class="badge ">seed 1432418059</span><span class="mono">0.651 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Krea_2_Turbo_04.png"></div><figcaption><span class="badge ">seed 802589419</span><span class="mono">0.65 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Krea_2_Turbo_05.png"></div><figcaption><span class="badge ">seed 817287355</span><span class="mono">0.649 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Krea_2_Turbo_06.png"></div><figcaption><span class="badge ">seed 1054361635</span><span class="mono">0.648 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Krea_2_Turbo_07.png"></div><figcaption><span class="badge ">seed 1572683324</span><span class="mono">0.647 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Krea_2_Turbo_08.png"></div><figcaption><span class="badge ">seed 305305552</span><span class="mono">0.648 it/s</span></figcaption></figure><figure class="cell"><div class="imgwrap"><img loading="lazy" src="images/Krea_2_Turbo_09.png"></div><figcaption><span class="badge ">seed 487648169</span><span class="mono">0.647 it/s</span></figcaption></figure></div>
+<footer>Image grids · see the <a href="dashboard.html" style="color:#36d399">interactive dashboard</a>
+for performance charts. Krea 2 images under the Krea 2 Community License.</footer>
+</body></html>

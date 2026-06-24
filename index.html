@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local inference benchmark — NVIDIA GeForce RTX 3090</title><style>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:dark}
+body{background:#0e1116;color:#d7dde5;font-family:Inter, system-ui, -apple-system, sans-serif;line-height:1.55;
+  max-width:1080px;margin:0 auto;padding:48px 28px}
+a{color:inherit;text-decoration:none}
+.eyebrow{font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;color:#36d399;font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;margin-bottom:10px}
+h1{font-size:30px;font-weight:650;letter-spacing:-.02em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;color:#7d8794;font-size:13px}
+.meta b{color:#d7dde5;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;font-weight:500}
+.prompt{background:#161b22;border:1px solid #222b36;border-left:3px solid #36d399;
+  border-radius:8px;padding:13px 15px;margin-top:16px;font-size:13.5px}
+h2{font-size:12px;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;color:#7d8794;text-transform:uppercase;
+  letter-spacing:.14em;margin:42px 0 14px;padding-bottom:8px;border-bottom:1px solid #222b36}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#161b22;
+  border:1px solid #222b36;border-radius:10px;overflow:hidden}
+th{text-align:right;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;font-size:11px;color:#7d8794;font-weight:500;
+  text-transform:uppercase;letter-spacing:.08em;padding:13px 14px;background:#0e1116}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:13px 14px;border-top:1px solid #222b36;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace}
+td.name{font-family:Inter, system-ui, -apple-system, sans-serif;font-weight:600}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.card{background:#161b22;border:1px solid #222b36;border-radius:14px;padding:22px;
+  transition:border-color .15s,transform .15s;display:block}
+.card:hover{border-color:#36d399;transform:translateY(-2px)}
+.card .ico{font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;font-size:11px;color:#7d8794;text-transform:uppercase;
+  letter-spacing:.1em}
+.card .t{font-size:19px;font-weight:650;margin:8px 0 6px}
+.card .d{color:#7d8794;font-size:13.5px}
+.card .go{color:#36d399;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;font-size:13px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.cell{background:#161b22;border:1px solid #222b36;border-radius:10px;overflow:hidden}
+.imgwrap{aspect-ratio:1;background:#0e1116}
+.cell img{width:100%;height:100%;object-fit:cover;display:block}
+figcaption{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;font-size:12px}
+.mono{font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;color:#7d8794}
+.badge{font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;font-size:10px;color:#7d8794}
+.badge.hot{color:#36d399;font-weight:600}
+.comp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mh{font-size:16px;margin:28px 0 12px;font-weight:600}
+.mh .sub{color:#7d8794;font-weight:400;font-size:13px;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace}
+footer{margin-top:54px;color:#7d8794;font-size:12px;font-family:ui-monospace, 'JetBrains Mono', Menlo, monospace;
+  border-top:1px solid #222b36;padding-top:16px}
+@media(max-width:740px){.cards,.comp{grid-template-columns:1fr}}
+</style></head><body>
+<div class="eyebrow">Local inference benchmark</div>
+<h1>Turbo image models on a single NVIDIA GeForce RTX 3090</h1>
+<div class="meta"><span>Models <b>Z-Image Turbo, Boogu Turbo, Krea 2 Turbo</b></span>
+<span>Resolution <b>1024²</b></span><span>Date <b>2026-06-23</b></span></div>
+<p style="color:#7d8794;font-size:14.5px;margin-top:18px;max-width:680px">
+Three open-weight Turbo image models benchmarked head-to-head on one RTX 3090 —
+identical prompt, seed, and resolution, with per-step throughput, real-world
+seconds-per-image, VRAM footprint, and power measured automatically over 10
+runs each. Fastest per image: <b style="color:#5b9dff">Boogu Turbo</b>
+at 5.54 s.</p>
+<div class="cards">
+ <a class="card" href="dashboard.html"><div class="ico">Interactive</div>
+  <div class="t">Performance dashboard</div>
+  <div class="d">Throughput, seconds-per-image, VRAM headroom, power and run-to-run
+   consistency as interactive charts.</div><div class="go">Open dashboard &rarr;</div></a>
+ <a class="card" href="report.html"><div class="ico">Visual</div>
+  <div class="t">Image comparison report</div>
+  <div class="d">The same prompt and seed across all three models, plus a variety
+   grid of every generated image per model.</div><div class="go">Open report &rarr;</div></a>
+</div>
+<footer>Benchmarked 2026-06-23 18:54:47 · methodology in the README ·
+ Krea 2 images used under the Krea 2 Community License (attribution to Krea.ai).</footer>
+</body></html>
